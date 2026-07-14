@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>家装行业内幕人 · 让每个人都能看清家装的真相</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary-dark: #8B6914;
+    --primary: #C4A35A;
+    --primary-light: #E8D5B7;
+    --bg-warm: #FAF7F2;
+    --bg-white: #FFFFFF;
+    --bg-cream: #F5F0E8;
+    --text-dark: #1A1A1A;
+    --text-mid: #5C5C5C;
+    --text-light: #8E8E8E;
+    --accent-green: #4CAF50;
+    --accent-red: #E53935;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: 'Noto Sans SC', 'PingFang SC', -apple-system, sans-serif;
+    background: var(--bg-warm);
+    color: var(--text-dark);
+    overflow-x: hidden;
+    max-width: 480px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .serif { font-family: 'Noto Serif SC', serif; }
+
+  /* Scroll reveal */
+  .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+  .reveal.active { opacity: 1; transform: translateY(0); }
+
+  /* Hero gradient */
+  .hero-bg {
+    background: linear-gradient(135deg, #1a1410 0%, #2d2218 30%, #3d2e1a 60%, #5a4220 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg::before {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: radial-gradient(circle at 30% 50%, rgba(196,163,90,0.15) 0%, transparent 50%),
+                radial-gradient(circle at 70% 80%, rgba(139,105,20,0.1) 0%, transparent 40%);
+    animation: drift 20s ease-in-out infinite alternate;
+  }
+  @keyframes drift {
+    0% { transform: translate(0, 0) rotate(0deg); }
+    100% { transform: translate(-20px, -20px) rotate(5deg); }
+  }
+
+  /* Glass card */
+  .glass {
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.12);
+  }
+  .glass-light {
+    background: rgba(255,255,255,0.6);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(196,163,90,0.15);
+  }
+
+  /* CTA button */
+  .cta-btn {
+    background: linear-gradient(135deg, #C4A35A 0%, #8B6914 100%);
+    box-shadow: 0 4px 20px rgba(196,163,90,0.4), 0 0 0 0 rgba(196,163,90,0.5);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-btn::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transition: left 0.6s;
+  }
+  .cta-btn:active { transform: scale(0.96); }
+  .cta-btn:hover::after { left: 100%; }
+
+  /* Stat counter */
+  .stat-num {
+    font-family: 'Noto Serif SC', serif;
+    font-weight: 900;
+    background: linear-gradient(180deg, #C4A35A 0%, #8B6914 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Content card */
+  .content-card {
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+  .content-card:active { transform: scale(0.97); }
+
+  /* Service card */
+  .service-card {
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    border: 1px solid rgba(196,163,90,0.15);
+  }
+  .service-card:active { transform: scale(0.98); border-color: var(--primary); }
+
+  /* Input styles */
+  .form-input {
+    background: var(--bg-white);
+    border: 1.5px solid #E0DCD3;
+    transition: all 0.3s;
+    font-size: 15px;
+  }
+  .form-input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(196,163,90,0.1);
+  }
+
+  /* Floating tag */
+  .float-tag {
+    animation: float 3s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+
+  /* Pulse */
+  .pulse-dot {
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(1.3); }
+  }
+
+  /* Scrollbar hide */
+  .scroll-x::-webkit-scrollbar { display: none; }
+  .scroll-x { -ms-overflow-style: none; scrollbar-width: none; }
+
+  /* Fade in stagger */
+  .fade-in-1 { animation: fadeInUp 0.8s 0.1s both; }
+  .fade-in-2 { animation: fadeInUp 0.8s 0.3s both; }
+  .fade-in-3 { animation: fadeInUp 0.8s 0.5s both; }
+  .fade-in-4 { animation: fadeInUp 0.8s 0.7s both; }
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Section divider */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(196,163,90,0.3), transparent);
+  }
+
+  /* Tag pill */
+  .pill {
+    background: rgba(196,163,90,0.12);
+    color: var(--primary-dark);
+    border: 1px solid rgba(196,163,90,0.2);
+  }
+</style>
+</head>
+<body>
+
+<!-- ========== HERO SECTION ========== -->
+<section class="hero-bg min-h-screen flex flex-col justify-between px-6 pt-16 pb-8 relative">
+  <!-- Top nav -->
+  <div class="flex items-center justify-between fade-in-1 relative z-10">
+    <div class="flex items-center gap-2">
+      <div class="w-10 h-10 rounded-xl glass flex items-center justify-center">
+        <span class="serif text-xl font-bold text-amber-200">内</span>
+      </div>
+      <span class="text-amber-100/80 text-sm font-medium tracking-wider">家装行业内幕人</span>
+    </div>
+    <div class="glass px-3 py-1.5 rounded-full flex items-center gap-1.5">
+      <span class="w-1.5 h-1.5 bg-green-400 rounded-full pulse-dot"></span>
+      <span class="text-amber-100/70 text-xs">在线咨询中</span>
+    </div>
+  </div>
+
+  <!-- Hero content -->
+  <div class="relative z-10 py-12">
+    <div class="fade-in-2 mb-4">
+      <span class="pill px-3 py-1 rounded-full text-xs font-medium">9年家装/房产HRBP</span>
+    </div>
+    <h1 class="serif text-4xl font-black leading-tight text-white mb-4 fade-in-2">
+      让每个人<br>
+      都能看清<br>
+      <span class="bg-gradient-to-r from-amber-300 to-amber-600 bg-clip-text text-transparent">家装的真相</span>
+    </h1>
+    <p class="text-amber-100/60 text-sm leading-relaxed mb-8 fade-in-3 max-w-xs">
+      不是设计师，不是装修工，是管理3000+人家装公司的内部人。<br>
+      用行业内部视角，帮你避坑、省钱、做对决策。
+    </p>
+    <div class="flex flex-col gap-3 fade-in-3">
+      <a href="#consult" class="cta-btn text-white font-bold text-base py-4 rounded-2xl text-center block">
+        <span class="relative z-10">立即咨询 · 限时免费</span>
+      </a>
+      <a href="#content" class="glass text-amber-100 font-medium text-sm py-3.5 rounded-2xl text-center block">
+        查看免费内容 →
+      </a>
+    </div>
+  </div>
+
+  <!-- Bottom stats -->
+  <div class="grid grid-cols-3 gap-2 fade-in-4 relative z-10">
+    <div class="glass rounded-2xl p-3 text-center">
+      <div class="stat-num text-2xl" data-target="9">0</div>
+      <div class="text-amber-100/50 text-[10px] mt-0.5">年行业经验</div>
+    </div>
+    <div class="glass rounded-2xl p-3 text-center">
+      <div class="stat-num text-2xl"><span data-target="3000">0</span>+</div>
+      <div class="text-amber-100/50 text-[10px] mt-0.5">管理员工数</div>
+    </div>
+    <div class="glass rounded-2xl p-3 text-center">
+      <div class="stat-num text-2xl"><span data-target="90">0</span>+</div>
+      <div class="text-amber-100/50 text-[10px] mt-0.5">开发课程数</div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== TRUST BAR ========== -->
+<section class="bg-white py-5 px-6">
+  <div class="text-center mb-4 reveal">
+    <p class="text-xs text-gray-400 tracking-widest mb-3">TRUSTED EXPERIENCE FROM</p>
+    <div class="flex items-center justify-center gap-4 flex-wrap">
+      <span class="serif text-lg font-bold text-gray-700">京东家装</span>
+      <span class="text-gray-300">·</span>
+      <span class="serif text-lg font-bold text-gray-700">贝壳集团</span>
+      <span class="text-gray-300">·</span>
+      <span class="serif text-lg font-bold text-gray-700">万科地产</span>
+    </div>
+  </div>
+</section>
+
+<!-- ========== VALUE PROPOSITION ========== -->
+<section class="px-6 py-12 bg-[var(--bg-warm)]">
+  <div class="reveal mb-8">
+    <h2 class="serif text-2xl font-black text-gray-800 mb-2">为什么我能帮你？</h2>
+    <p class="text-sm text-gray-500">因为我看过家装公司内部的运作方式</p>
+  </div>
+
+  <div class="space-y-4">
+    <!-- Card 1 -->
+    <div class="reveal bg-white rounded-2xl p-5 shadow-sm border border-gray-50 content-card">
+      <div class="flex items-start gap-4">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-100 to-amber-200 flex items-center justify-center flex-shrink-0">
+          <svg class="w-6 h-6 text-amber-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+          </svg>
+        </div>
+        <div class="flex-1">
+          <h3 class="font-bold text-base text-gray-800 mb-1">行业内部视角</h3>
+          <p class="text-sm text-gray-500 leading-relaxed">我管理过3000+人的家装公司，从薪酬体系到施工标准，我知道装修公司怎么运作、利润从哪来、哪里容易出问题。</p>
+        </div>
+      </div>
+    </div>
+    <!-- Card 2 -->
+    <div class="reveal bg-white rounded-2xl p-5 shadow-sm border border-gray-50 content-card" style="transition-delay:0.1s">
+      <div class="flex items-start gap-4">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-orange-100 to-amber-200 flex items-center justify-center flex-shrink-0">
+          <svg class="w-6 h-6 text-orange-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+          </svg>
+        </div>
+        <div class="flex-1">
+          <h3 class="font-bold text-base text-gray-800 mb-1">系统化培训能力</h3>
+          <p class="text-sm text-gray-500 leading-relaxed">我开发过90+门课程，培训过1000+人次，满意度4.95/5。我把复杂的装修知识变成你能听懂、能用上的实用指南。</p>
+        </div>
+      </div>
+    </div>
+    <!-- Card 3 -->
+    <div class="reveal bg-white rounded-2xl p-5 shadow-sm border border-gray-50 content-card" style="transition-delay:0.2s">
+      <div class="flex items-start gap-4">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-yellow-100 to-orange-200 flex items-center justify-center flex-shrink-0">
+          <svg class="w-6 h-6 text-yellow-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+          </svg>
+        </div>
+        <div class="flex-1">
+          <h3 class="font-bold text-base text-gray-800 mb-1">数据分析支撑</h3>
+          <p class="text-sm text-gray-500 leading-relaxed">我用数据说话。从薪酬结构到成本分析，用内部数据帮你算清楚每一笔钱该花在哪、不该花在哪。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider mx-6"></div>
+
+<!-- ========== CONTENT PREVIEW ========== -->
+<section id="content" class="py-12 bg-[var(--bg-cream)]">
+  <div class="px-6 reveal mb-6">
+    <h2 class="serif text-2xl font-black text-gray-800 mb-1">免费内容预览</h2>
+    <p class="text-sm text-gray-500">小红书搜索「家装行业内幕人」</p>
+  </div>
+
+  <!-- Horizontal scroll cards -->
+  <div class="scroll-x overflow-x-auto pb-4">
+    <div class="flex gap-3 px-6 w-max">
+      <!-- Card 1 -->
+      <div class="w-60 flex-shrink-0 content-card bg-white rounded-2xl overflow-hidden">
+        <div class="h-32 bg-gradient-to-br from-amber-700 via-amber-800 to-stone-900 relative flex items-end p-4">
+          <div class="absolute top-3 right-3 pill px-2 py-0.5 rounded-full text-[10px] font-medium">避坑</div>
+          <span class="serif text-white text-lg font-bold leading-tight">装修公司报价里的<br>10个隐藏猫腻</span>
+        </div>
+        <div class="p-4">
+          <p class="text-xs text-gray-500 leading-relaxed mb-2">从170份内部销售说辞中提炼，揭秘报价单上你看不到的水分...</p>
+          <div class="flex items-center gap-2 text-[10px] text-gray-400">
+            <span>1.2万阅读</span><span>·</span><span>856收藏</span>
+          </div>
+        </div>
+      </div>
+      <!-- Card 2 -->
+      <div class="w-60 flex-shrink-0 content-card bg-white rounded-2xl overflow-hidden">
+        <div class="h-32 bg-gradient-to-br from-stone-600 via-stone-700 to-stone-900 relative flex items-end p-4">
+          <div class="absolute top-3 right-3 pill px-2 py-0.5 rounded-full text-[10px] font-medium">选材</div>
+          <span class="serif text-white text-lg font-bold leading-tight">地板选购终极指南<br>3分钟搞懂所有材质</span>
+        </div>
+        <div class="p-4">
+          <p class="text-xs text-gray-500 leading-relaxed mb-2">实木/复合/强化/SPC...从业内人角度告诉你每种材质的真实优缺点...</p>
+          <div class="flex items-center gap-2 text-[10px] text-gray-400">
+            <span>8920阅读</span><span>·</span><span>623收藏</span>
+          </div>
+        </div>
+      </div>
+      <!-- Card 3 -->
+      <div class="w-60 flex-shrink-0 content-card bg-white rounded-2xl overflow-hidden">
+        <div class="h-32 bg-gradient-to-br from-amber-800 via-orange-900 to-red-950 relative flex items-end p-4">
+          <div class="absolute top-3 right-3 pill px-2 py-0.5 rounded-full text-[10px] font-medium">内幕</div>
+          <span class="serif text-white text-lg font-bold leading-tight">装修公司怎么定价？<br>从薪酬看成本结构</span>
+        </div>
+        <div class="p-4">
+          <p class="text-xs text-gray-500 leading-relaxed mb-2">设计师提成多少？工长怎么结算？用内部数据算给你看...</p>
+          <div class="flex items-center gap-2 text-[10px] text-gray-400">
+            <span>2.1万阅读</span><span>·</span><span>1.3k收藏</span>
+          </div>
+        </div>
+      </div>
+      <!-- Card 4 -->
+      <div class="w-60 flex-shrink-0 content-card bg-white rounded-2xl overflow-hidden">
+        <div class="h-32 bg-gradient-to-br from-yellow-700 via-amber-800 to-stone-900 relative flex items-end p-4">
+          <div class="absolute top-3 right-3 pill px-2 py-0.5 rounded-full text-[10px] font-medium">预算</div>
+          <span class="serif text-white text-lg font-bold leading-tight">10万预算怎么分配<br>最合理？</span>
+        </div>
+        <div class="p-4">
+          <p class="text-xs text-gray-500 leading-relaxed mb-2">硬装/软装/家电/辅材...内行人给的黄金配比参考...</p>
+          <div class="flex items-center gap-2 text-[10px] text-gray-400">
+            <span>1.5万阅读</span><span>·</span><span>980收藏</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="px-6 mt-4">
+    <a href="#consult" class="text-sm text-amber-700 font-medium flex items-center gap-1">
+      查看更多免费内容
+      <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- ========== SERVICES ========== -->
+<section class="px-6 py-12 bg-white">
+  <div class="reveal mb-8">
+    <h2 class="serif text-2xl font-black text-gray-800 mb-1">我能为你提供什么</h2>
+    <p class="text-sm text-gray-500">从免费内容到深度服务，总有一款适合你</p>
+  </div>
+
+  <div class="space-y-3">
+    <!-- Free -->
+    <div class="reveal service-card rounded-2xl p-5 bg-[var(--bg-cream)]">
+      <div class="flex items-center justify-between mb-2">
+        <div class="flex items-center gap-2">
+          <span class="pill px-2 py-0.5 rounded-full text-[10px] font-medium">免费</span>
+          <h3 class="font-bold text-base text-gray-800">小红书内容</h3>
+        </div>
+        <span class="text-2xl font-black text-gray-300">¥0</span>
+      </div>
+      <p class="text-xs text-gray-500 leading-relaxed">每周3-5篇装修避坑、选材指南、行业内幕内容，关注即可获取全部免费内容</p>
+    </div>
+
+    <!-- 1v1 -->
+    <div class="reveal service-card rounded-2xl p-5 bg-gradient-to-br from-amber-50 to-orange-50 border-2 border-amber-200 relative" style="transition-delay:0.1s">
+      <div class="absolute -top-2.5 right-4 bg-gradient-to-r from-amber-500 to-orange-600 text-white text-[10px] font-bold px-3 py-1 rounded-full">推荐</div>
+      <div class="flex items-center justify-between mb-2">
+        <div class="flex items-center gap-2">
+          <span class="bg-amber-600 text-white px-2 py-0.5 rounded-full text-[10px] font-medium">咨询</span>
+          <h3 class="font-bold text-base text-gray-800">1v1装修避坑咨询</h3>
+        </div>
+        <div>
+          <span class="text-xs text-gray-400 line-through">¥399</span>
+          <span class="text-2xl font-black text-amber-700 ml-1">¥199</span>
+        </div>
+      </div>
+      <p class="text-xs text-gray-500 leading-relaxed mb-3">30分钟1对1语音/视频咨询，帮你审核报价单、避坑指南、选材建议</p>
+      <div class="flex flex-wrap gap-1.5">
+        <span class="bg-white/60 text-amber-800 text-[10px] px-2 py-1 rounded-lg">报价审核</span>
+        <span class="bg-white/60 text-amber-800 text-[10px] px-2 py-1 rounded-lg">选材建议</span>
+        <span class="bg-white/60 text-amber-800 text-[10px] px-2 py-1 rounded-lg">合同避坑</span>
+        <span class="bg-white/60 text-amber-800 text-[10px] px-2 py-1 rounded-lg">预算规划</span>
+      </div>
+    </div>
+
+    <!-- Course -->
+    <div class="reveal service-card rounded-2xl p-5 bg-[var(--bg-cream)]" style="transition-delay:0.2s">
+      <div class="flex items-center justify-between mb-2">
+        <div class="flex items-center gap-2">
+          <span class="bg-stone-600 text-white px-2 py-0.5 rounded-full text-[10px] font-medium">课程</span>
+          <h3 class="font-bold text-base text-gray-800">装修避坑21讲</h3>
+        </div>
+        <span class="text-2xl font-black text-gray-700">¥99</span>
+      </div>
+      <p class="text-xs text-gray-500 leading-relaxed mb-2">21节系统化装修指南，从签合同到入住，每一步都教你避坑</p>
+      <div class="flex items-center gap-2 text-[10px] text-gray-400">
+        <span>21节课程</span><span>·</span><span>图文+音频</span><span>·</span><span>永久回看</span>
+      </div>
+    </div>
+
+    <!-- Enterprise -->
+    <div class="reveal service-card rounded-2xl p-5 bg-[var(--bg-cream)]" style="transition-delay:0.3s">
+      <div class="flex items-center justify-between mb-2">
+        <div class="flex items-center gap-2">
+          <span class="bg-gray-700 text-white px-2 py-0.5 rounded-full text-[10px] font-medium">企业</span>
+          <h3 class="font-bold text-base text-gray-800">企业培训咨询</h3>
+        </div>
+        <span class="text-sm font-bold text-gray-500">面议</span>
+      </div>
+      <p class="text-xs text-gray-500 leading-relaxed">面向中小家装公司：培训体系搭建、组织设计、薪酬绩效方案、人才盘点</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== TESTIMONIALS ========== -->
+<section class="px-6 py-12 bg-[var(--bg-warm)]">
+  <div class="reveal mb-6">
+    <h2 class="serif text-2xl font-black text-gray-800 mb-1">用户怎么说</h2>
+  </div>
+  <div class="space-y-3">
+    <div class="reveal glass-light rounded-2xl p-4">
+      <div class="flex items-center gap-2 mb-2">
+        <div class="w-8 h-8 rounded-full bg-gradient-to-br from-pink-200 to-rose-300 flex items-center justify-center text-xs font-bold text-rose-600">L</div>
+        <div>
+          <p class="text-sm font-medium text-gray-700">李女士</p>
+          <p class="text-[10px] text-gray-400">成都 · 新房装修中</p>
+        </div>
+      </div>
+      <p class="text-xs text-gray-600 leading-relaxed">"看了报价猫腻那篇，立刻发现我家报价单里多收了3000块的'管理费'，直接找装修公司砍掉了。这内容太有价值了！"</p>
+    </div>
+    <div class="reveal glass-light rounded-2xl p-4" style="transition-delay:0.1s">
+      <div class="flex items-center gap-2 mb-2">
+        <div class="w-8 h-8 rounded-full bg-gradient-to-br from-blue-200 to-cyan-300 flex items-center justify-center text-xs font-bold text-blue-600">W</div>
+        <div>
+          <p class="text-sm font-medium text-gray-700">王先生</p>
+          <p class="text-[10px] text-gray-400">杭州 · 选材阶段</p>
+        </div>
+      </div>
+      <p class="text-xs text-gray-600 leading-relaxed">"选材指南太实用了，以前看别的博主都是推荐品牌，这里是真的从内部产品知识角度讲怎么选，完全不一样的视角。"</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CTA / CONSULT FORM ========== -->
+<section id="consult" class="px-6 py-12 bg-gradient-to-b from-[var(--bg-cream)] to-white">
+  <div class="reveal text-center mb-8">
+    <h2 class="serif text-3xl font-black text-gray-800 mb-3">
+      <span class="bg-gradient-to-r from-amber-600 to-amber-800 bg-clip-text text-transparent">免费咨询</span>
+      <br>名额有限
+    </h2>
+    <p class="text-sm text-gray-500">每周限5个免费咨询名额，先到先得</p>
+    <div class="flex items-center justify-center gap-2 mt-3">
+      <span class="w-2 h-2 bg-green-500 rounded-full pulse-dot"></span>
+      <span class="text-xs text-green-600 font-medium">本周剩余 3 个名额</span>
+    </div>
+  </div>
+
+  <!-- Form -->
+  <div class="reveal bg-white rounded-3xl p-6 shadow-xl shadow-amber-100/50 border border-amber-50">
+    <form id="consultForm" class="space-y-4">
+      <div>
+        <label class="text-xs font-medium text-gray-500 mb-1.5 block">你的称呼</label>
+        <input type="text" name="name" placeholder="如：张先生" class="form-input w-full px-4 py-3 rounded-xl text-gray-700" required>
+      </div>
+      <div>
+        <label class="text-xs font-medium text-gray-500 mb-1.5 block">微信号/手机号</label>
+        <input type="text" name="contact" placeholder="方便我联系你" class="form-input w-full px-4 py-3 rounded-xl text-gray-700" required>
+      </div>
+      <div>
+        <label class="text-xs font-medium text-gray-500 mb-1.5 block">你的装修需求</label>
+        <select name="need" class="form-input w-full px-4 py-3 rounded-xl text-gray-700" required>
+          <option value="">请选择...</option>
+          <option value="quote">报价审核（帮我看报价单）</option>
+          <option value="material">选材建议（不知道怎么选）</option>
+          <option value="budget">预算规划（预算有限）</option>
+          <option value="contract">合同避坑（要签合同了）</option>
+          <option value="construction">施工问题（正在装修）</option>
+          <option value="other">其他问题</option>
+        </select>
+      </div>
+      <div>
+        <label class="text-xs font-medium text-gray-500 mb-1.5 block">简单描述你的情况（选填）</label>
+        <textarea name="desc" rows="2" placeholder="如：新房90平，预算15万，准备找装修公司" class="form-input w-full px-4 py-3 rounded-xl text-gray-700 resize-none"></textarea>
+      </div>
+      <button type="submit" class="cta-btn w-full text-white font-bold text-base py-4 rounded-xl block">
+        <span class="relative z-10">提交 · 获取免费咨询</span>
+      </button>
+      <p class="text-[10px] text-gray-400 text-center">提交后24小时内通过微信联系你 · 信息严格保密</p>
+    </form>
+
+    <!-- Success message (hidden) -->
+    <div id="successMsg" class="hidden text-center py-8">
+      <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-green-100 flex items-center justify-center">
+        <svg class="w-8 h-8 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+      </div>
+      <h3 class="font-bold text-lg text-gray-800 mb-2">提交成功！</h3>
+      <p class="text-sm text-gray-500">我会尽快通过微信联系你<br>也可以直接扫码加我微信 👇</p>
+    </div>
+  </div>
+
+  <!-- WeChat QR -->
+  <div class="reveal mt-6 text-center">
+    <div class="inline-block">
+      <div class="w-32 h-32 bg-white rounded-2xl shadow-lg border border-gray-100 flex items-center justify-center mb-2">
+        <div class="text-center">
+          <svg class="w-12 h-12 text-green-500 mx-auto mb-1" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M8.5 7.5a1 1 0 100-2 1 1 0 000 2zm6 0a1 1 0 100-2 1 1 0 000 2zm-6.5 3a3.5 3.5 0 110 7 3.5 3.5 0 010-7zm0 1.5a2 2 0 100 4 2 2 0 000-4zM14 10a3.5 3.5 0 110 7 3.5 3.5 0 010-7zm0 1.5a2 2 0 100 4 2 2 0 000-4z"/>
+          </svg>
+          <p class="text-[10px] text-gray-400">扫码加微信</p>
+        </div>
+      </div>
+      <p class="text-xs text-gray-400">添加时请备注「咨询」</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer class="px-6 py-8 bg-gray-900 text-center">
+  <p class="serif text-lg font-bold text-amber-200 mb-2">家装行业内幕人</p>
+  <p class="text-[10px] text-gray-500 mb-3">让每个人都能看清家装的真相</p>
+  <div class="flex items-center justify-center gap-3 mb-3">
+    <a href="#" class="text-xs text-gray-400">小红书</a>
+    <span class="text-gray-700">·</span>
+    <a href="#" class="text-xs text-gray-400">微信公众号</a>
+    <span class="text-gray-700">·</span>
+    <a href="#" class="text-xs text-gray-400">企业咨询</a>
+  </div>
+  <p class="text-[10px] text-gray-600">© 2026 家装行业内幕人 · 内容基于9年行业经验 · 仅供参考</p>
+</footer>
+
+<!-- ========== FLOATING CTA ========== -->
+<a href="#consult" id="floatCTA" class="fixed bottom-6 right-6 z-50 cta-btn text-white text-sm font-bold px-5 py-3 rounded-full shadow-2xl flex items-center gap-2" style="display:none;">
+  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+  <span class="relative z-10">免费咨询</span>
+</a>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add('active');
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Counter animation
+  const counters = document.querySelectorAll('[data-target]');
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const el = e.target;
+        const target = parseInt(el.dataset.target);
+        let current = 0;
+        const step = target / 40;
+        const timer = setInterval(() => {
+          current += step;
+          if (current >= target) {
+            el.textContent = target;
+            clearInterval(timer);
+          } else {
+            el.textContent = Math.floor(current);
+          }
+        }, 30);
+        counterObserver.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+  counters.forEach(c => counterObserver.observe(c));
+
+  // Floating CTA
+  const floatCTA = document.getElementById('floatCTA');
+  window.addEventListener('scroll', () => {
+    floatCTA.style.display = window.scrollY > 600 ? 'flex' : 'none';
+  });
+
+  // Form submit
+  document.getElementById('consultForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const form = this;
+    const success = document.getElementById('successMsg');
+    form.style.display = 'none';
+    success.classList.remove('hidden');
+    success.classList.add('fade-in-2');
+  });
+</script>
+
+</body>
+</html>
